@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pardon Eunice ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe1ec, #fff4f7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: #5a2a3a;
+    }
+
+    .card {
+      width: 85%;
+      max-width: 340px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 22px 18px;
+      border-radius: 25px;
+      box-shadow: 0 15px 35px rgba(255, 120, 160, 0.25);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .emoji {
+      font-size: 55px;
+      margin-bottom: 5px;
+    }
+
+    h1 {
+      font-size: 23px;
+      margin: 8px 0;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #7b4b5a;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.25s;
+    }
+
+    #yesBtn, #surpriseBtn {
+      background: #ff7aa8;
+      color: white;
+      box-shadow: 0 8px 20px rgba(255, 122, 168, 0.35);
+    }
+
+    #noBtn {
+      background: #8fd3ff;
+      color: white;
+    }
+
+    #message {
+      display: none;
+      margin-top: 22px;
+      background: #fff0f5;
+      padding: 16px;
+      border-radius: 20px;
+      animation: appear 0.6s ease;
+    }
+
+    #message h2 {
+      font-size: 21px;
+    }
+
+    #message p {
+      font-size: 14px;
+    }
+
+    #surpriseBtn {
+      display: none;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .small {
+      font-size: 12px;
+      margin-top: 15px;
+      opacity: 0.7;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hearts span {
+      position: absolute;
+      font-size: 22px;
+      animation: float 7s linear infinite;
+      opacity: 0.7;
+    }
+
+    .hearts span:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .hearts span:nth-child(2) { left: 25%; animation-delay: 2s; }
+    .hearts span:nth-child(3) { left: 50%; animation-delay: 1s; }
+    .hearts span:nth-child(4) { left: 70%; animation-delay: 3s; }
+    .hearts span:nth-child(5) { left: 90%; animation-delay: 1.5s; }
+
+    @keyframes float {
+      0% { bottom: -40px; transform: translateX(0); }
+      100% { bottom: 110%; transform: translateX(30px); }
+    }
+
+    .love-screen {
+      width: 100vw;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffdce8, #fff5f8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .main-text {
+      position: absolute;
+      z-index: 10;
+      color: #ff4f8b;
+      font-size: 34px;
+      text-align: center;
+      padding: 20px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .floating {
+      position: absolute;
+      color: #ff6fa5;
+      font-size: 22px;
+      white-space: nowrap;
+      animation: fall linear forwards;
+      opacity: 0.95;
+      font-weight: bold;
+      z-index: 5;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    #backBtn {
+      position: absolute;
+      bottom: 40px;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 30px;
+      background: #ff7aa8;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 20;
+      box-shadow: 0 8px 20px rgba(255, 122, 168, 0.35);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hearts">
+    <span>💗</span>
+    <span>💖</span>
+    <span>💕</span>
+    <span>🌸</span>
+    <span>💌</span>
+  </div>
+
+  <div class="card">
+    <div class="emoji" id="emoji">🥺❤️</div>
+
+    <h1>Pardonne-moi mon bébé Eunice</h1>
+
+    <p>
+      Je n’ai jamais voulu te blesser.<br>
+      Tu comptes énormément pour moi ❤️
+    </p>
+
+    <p><strong>Tu me pardonnes ?</strong></p>
+
+    <div class="buttons">
+      <button id="yesBtn">Oui 💕</button>
+      <button id="noBtn">Non 😭</button>
+    </div>
+
+    <div id="message">
+      <h2>Merci mon amour Eunice 😭❤️</h2>
+
+      <p>
+        Tu es tout pour moi. Je t’aime sincèrement, et tu comptes beaucoup plus
+        pour moi que tu ne l’imagines.
+      </p>
+
+      <p>
+        Je sais que je peux parfois mal faire les choses, mais je ne veux jamais
+        te blesser. Tu es précieuse pour moi, et je veux vraiment qu’on avance
+        ensemble, avec plus d’amour, de respect et de douceur.
+      </p>
+
+      <p><strong>Je t’aime fort mon bébé Eunice ❤️</strong></p>
+
+      <button id="surpriseBtn">Appuie ici pour voir la surprise 💝</button>
+    </div>
+
+    <div class="small">Clique sur oui, je dois respirer aussi 😭❤️</div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const emoji = document.getElementById("emoji");
+    const message = document.getElementById("message");
+    const surpriseBtn = document.getElementById("surpriseBtn");
+
+    yesBtn.addEventListener("click", () => {
+      emoji.textContent = "😍❤️";
+      message.style.display = "block";
+      surpriseBtn.style.display = "inline-block";
+      noBtn.style.display = "none";
+      yesBtn.style.display = "none";
+    });
+
+    noBtn.addEventListener("click", () => {
+      emoji.textContent = "😭😭";
+      noBtn.textContent = "Pardon clique oui 😭";
+    });
+
+    surpriseBtn.addEventListener("click", () => {
+      launchLoveScreen();
+    });
+
+    function launchLoveScreen() {
+      document.body.innerHTML = `
+        <div class="love-screen">
+          <h1 class="main-text">Je t’aime Eunice ❤️</h1>
+
+          <button id="backBtn">
+            🔙 Revenir au début
+          </button>
+        </div>
+      `;
+
+      const backBtn = document.getElementById("backBtn");
+
+      backBtn.addEventListener("click", () => {
+        location.reload();
+      });
+
+      const messages = [
+        "Je t’aime Eunice ❤️",
+        "Pardonne-moi Eunice 🥺",
+        "Mon bébé Eunice 💕",
+        "Tu es tout pour moi ❤️",
+        "Eunice je t’aime fort 💖",
+        "Pardon mon amour 😭❤️",
+        "Je veux ton sourire Eunice 💕",
+        "Tu comptes trop pour moi ❤️",
+        "Mon cœur est à toi Eunice 💝",
+        "Je tiens trop à toi 🥺❤️"
+      ];
+
+      setInterval(() => {
+        const text = document.createElement("div");
+        text.classList.add("floating");
+
+        text.innerHTML = messages[Math.floor(Math.random() * messages.length)];
+        text.style.left = Math.random() * 100 + "vw";
+        text.style.top = "-60px";
+        text.style.fontSize = (Math.random() * 10 + 18) + "px";
+        text.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+        document.body.appendChild(text);
+
+        setTimeout(() => {
+          text.remove();
+        }, 7000);
+      }, 120);
+    }
+  </script>
+
+</body>
+</html>
